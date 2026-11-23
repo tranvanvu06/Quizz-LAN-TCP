@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import javafx.geometry.Insets?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Connect_Server" stylesheets="@../css/style.css" styleClass="background,v2-client">
+<children><ScrollPane fitToWidth="true" AnchorPane.topAnchor="30" AnchorPane.bottomAnchor="30" AnchorPane.leftAnchor="70" AnchorPane.rightAnchor="70"><content><VBox spacing="12" maxWidth="780">
+<Label text="Quizz — Xác thực và khôi phục bài" style="-fx-font-size:24px;-fx-font-weight:bold;"/>
+<Label text="Giám thị mở cổng, sau đó bắt đầu ca. Lấy tài khoản từ đúng nhóm dự thi. Đăng nhập lại sẽ đọc cùng bài/deadline đã lưu, không đặt lại thời gian." wrapText="true"/>
+<Label text="Mã sinh viên"/><TextField fx:id="tf_StudentID_Connect" promptText="Ví dụ: DEMO000001"/>
+<Label text="Mật khẩu tài khoản thi"/><PasswordField fx:id="pf_Password_Connect" promptText="Do giám thị cấp; khác PIN workspace"/>
+<HBox spacing="16"><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="IP Server"/><TextField fx:id="tf_IPAdresss_Connect" text="127.0.0.1"/></VBox><VBox spacing="8"><Label text="Cổng TCP"/><TextField fx:id="tf_Port_Connect" text="2000"/></VBox></HBox>
+<Label text="Mã ca (HostExamID) để đối chiếu"/><TextField fx:id="tf_HostExamID_Connect" promptText="Lấy Ca #ID trên Server. Để trống sẽ đối chiếu ca đã ghi nhớ ở IP/cổng này."/>
+<Label text="Ứng dụng chuyển fullscreen khi bắt đầu bài và ghi nhận mất/nhận focus, thu nhỏ/khôi phục, thoát/vào fullscreen và yêu cầu đóng. Không xác định được bạn mở ứng dụng nào; không tự đánh trượt vì mất focus." wrapText="true"/>
+<CheckBox fx:id="cb_ObservationConsent" text="Tôi đã đọc thông báo ghi nhận sự kiện cửa sổ và quy tắc thời gian." wrapText="true"/>
+<Button text="Xác thực / tiếp tục bài" onAction="#btn_StartExam_Connect" styleClass="button-xanhdam"/>
+<Label fx:id="lb_ConnectStatus" wrapText="true"/>
+<Label text="Chưa mở cổng hoặc sai IP/cổng: kiểm tra Server. Sai mật khẩu/mã/nhóm: hỏi giám thị. Nếu cổng phục vụ ca mới, đối chiếu và nhập đúng HostExamID mới; không tự khôi phục theo riêng IP." wrapText="true"/>
+</VBox></content></ScrollPane></children></AnchorPane>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import javafx.geometry.Insets?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TestHostExam" stylesheets="@../css/style.css" styleClass="background,v2-client">
+<children><VBox spacing="10" AnchorPane.topAnchor="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30">
+<Label fx:id="lb_ExamInfo" style="-fx-font-size:20px;-fx-font-weight:bold;" wrapText="true"/><Label fx:id="lb_TimeRange" wrapText="true"/>
+<Label fx:id="lb_Countdown" style="-fx-font-size:24px;"/><Label fx:id="lb_SaveStatus" wrapText="true"/>
+<StackPane VBox.vgrow="ALWAYS"><children>
+<StackPane fx:id="StackPane_DoHostExam"><children><BorderPane>
+<top><VBox spacing="12"><Label text="Chọn một đáp án mỗi câu. Mỗi thay đổi được gửi lưu; chỉ tính các đáp án Server đã nhận trước hạn." wrapText="true"/><FlowPane fx:id="FlowPane_Question" hgap="8" vgap="8"/></VBox></top>
+<center><ScrollPane fitToWidth="true"><content><VBox spacing="18"><padding><Insets top="20" bottom="20"/></padding><Label fx:id="lb_Question" wrapText="true" style="-fx-font-size:18px;-fx-font-weight:bold;" minHeight="-Infinity"/><VBox fx:id="VBox_Answer" spacing="14"/></VBox></content></ScrollPane></center>
+<bottom><Button fx:id="btn_SubmitExam" text="Nộp bài" onAction="#btn_Submit" styleClass="button-xanhdam" prefHeight="42" prefWidth="200"/></bottom>
+</BorderPane></children></StackPane>
+<StackPane fx:id="StackPane_ResultHostExam" visible="false"><children><VBox alignment="CENTER" spacing="24"><Label fx:id="lb_ResultStatus" style="-fx-font-size:20px;" wrapText="true"/><Label fx:id="lb_ScoreStudent" style="-fx-font-size:24px;"/><Button text="Hoàn tất" onAction="#btn_ExportSubmission"/></VBox></children></StackPane>
+</children></StackPane>
+<HBox spacing="12"><Button text="Đọc trạng thái Server" onAction="#btn_Refresh"/><Button text="Về đăng nhập / khôi phục" onAction="#btn_Reconnect"/></HBox>
+<Label text="Thời gian chạy tại Server kể cả khi mất mạng/đóng Client. Mất focus chỉ là sự kiện quan sát, không phải kết luận gian lận." wrapText="true"/>
+</VBox></children></AnchorPane>

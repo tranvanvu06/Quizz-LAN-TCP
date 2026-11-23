@@ -1,0 +1,17 @@
+Quizz LAN TCP v2
+
+This project is derived from Quizz by ttasc and contributors:
+https://github.com/ttasc/Quizz
+Inherited checkout reference: 331dafc7232c14f44c9d107683a1af69e4732a4e.
+
+The upstream checkout contained no LICENSE or COPYING file, and its README
+stated that the project was not licensed. This publication does not assign
+an MIT license or any other blanket license to inherited code or assets.
+Original authors retain their respective rights. Existing source notices
+are preserved. Third-party dependencies and assets retain their own terms.
+
+This repository publishes a separate initial snapshot of the continued
+LAN/TCP implementation. Upstream Git history is not included because it
+contains hardcoded credentials and populated SQL. The original local
+history is retained separately; it has not been rewritten or force-pushed.
+No real database contents or account credentials are intentionally included.

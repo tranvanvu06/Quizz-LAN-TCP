@@ -1,0 +1,748 @@
+{
+  "workspace": "DHSG",
+  "groups": [
+    "DEMO - Nhóm 01",
+    "DEMO - Nhóm 02",
+    "DEMO - Nhóm 03"
+  ],
+  "subjects": [
+    {
+      "code": "NET",
+      "name": "DEMO - Lập trình mạng",
+      "questions": [
+        {
+          "content": "DEMO NET 01 — TCP cung cấp kiểu truyền dữ liệu nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Luồng byte có kết nối và bảo đảm thứ tự",
+            "Các gói tin không cần kết nối",
+            "Chỉ truyền tệp văn bản",
+            "Chỉ truyền trong cùng một tiến trình"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO NET 02 — Lớp Java nào dùng để lắng nghe kết nối TCP ở phía Server?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "StringBuilder",
+            "ServerSocket",
+            "DatagramPacket",
+            "FileReader"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO NET 03 — Phương thức ServerSocket.accept() trả về đối tượng gì khi có Client kết nối?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Một tệp cấu hình",
+            "Danh sách tất cả Client",
+            "Socket đại diện cho kết nối được chấp nhận",
+            "Địa chỉ MAC của Client"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO NET 04 — Địa chỉ 127.0.0.1 thường dùng để kết nối tới đâu?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Mọi máy trong mạng LAN",
+            "Máy chủ DNS công cộng",
+            "Một máy bất kỳ trong Internet",
+            "Chính máy đang chạy ứng dụng"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO NET 05 — Vai trò chính của số cổng TCP là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Phân biệt các điểm cuối dịch vụ trên một máy",
+            "Xác định duy nhất máy vật lý",
+            "Thay thế địa chỉ IP",
+            "Mã hóa toàn bộ dữ liệu"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO NET 06 — Vì sao giao thức ứng dụng cần quy định ranh giới thông điệp khi dùng TCP?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "TCP không truyền dữ liệu nhị phân",
+            "TCP truyền luồng byte, không giữ ranh giới từng lần gửi của ứng dụng",
+            "TCP tự chia theo từng câu hỏi",
+            "TCP chỉ gửi được một byte"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO NET 07 — Trong Java, Socket.getInputStream() dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Tạo bảng MySQL",
+            "Tìm địa chỉ MAC",
+            "Lấy luồng đọc dữ liệu từ kết nối",
+            "Đóng cổng lắng nghe"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO NET 08 — ObjectOutputStream.writeObject() dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Thực thi câu lệnh SQL",
+            "Vẽ giao diện JavaFX",
+            "Khởi tạo một card mạng",
+            "Ghi một đối tượng có thể tuần tự hóa vào luồng"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO NET 09 — Mục đích của flush() trên luồng đầu ra có bộ đệm là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Đẩy dữ liệu đang đệm xuống luồng bên dưới",
+            "Xóa database",
+            "Chấm điểm bài thi",
+            "Đổi địa chỉ IP"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO NET 10 — Khi readObject() gặp cuối luồng trước khi đọc được đối tượng tiếp theo, ngoại lệ thường gặp là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "ArithmeticException",
+            "EOFException",
+            "NumberFormatException",
+            "ClassCastException luôn luôn"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO NET 11 — Muốn Client kết nối vào ca thi, phía Server cần làm gì trước?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Chỉ tạo một đề trong database",
+            "Chỉ nhập IP vào Client",
+            "Mở socket lắng nghe trên cổng đã công bố",
+            "Chỉ mở cửa sổ quản lý môn"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO NET 12 — Socket.setSoTimeout() ảnh hưởng trực tiếp đến thao tác nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Điểm tối đa của đề",
+            "Dung lượng ổ đĩa",
+            "Số bản ghi trong MySQL",
+            "Thời gian chờ đọc dữ liệu trên socket"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO NET 13 — Nếu cổng TCP đã được tiến trình khác sử dụng, Server thường không thể làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Bind một listener mới vào cùng địa chỉ và cổng theo cấu hình thông thường",
+            "Đọc một tệp văn bản",
+            "Tạo đối tượng String",
+            "Hiển thị một Label"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO NET 14 — Trong mô hình Client–Server của Quizz, thành phần nào nên trực tiếp truy cập MySQL?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Chỉ FXMLLoader",
+            "Server",
+            "Mọi Client sinh viên",
+            "Chỉ card mạng"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO NET 15 — Để biểu diễn văn bản tiếng Việt nhất quán khi mã hóa thành byte, có thể dùng bảng mã nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Mã cổng TCP",
+            "Địa chỉ IPv4",
+            "UTF-8",
+            "Chỉ ASCII 7 bit"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO NET 16 — Vì sao không nên dùng IP làm định danh duy nhất của một bản cài đặt Client?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "IP luôn chứa mật khẩu",
+            "IP không bao giờ có trên LAN",
+            "IP chính là mã sinh viên",
+            "IP có thể thay đổi và có thể được cấp lại"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO NET 17 — Ý nghĩa phù hợp của ACK nộp bài từ Server là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Xác nhận Server đã xử lý và lưu bài theo quy ước giao thức",
+            "Bảo đảm sinh viên không gian lận",
+            "Chỉ cho biết nút Submit đã được bấm",
+            "Tự động gia hạn thời gian thi"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO NET 18 — Nếu chỉ đóng ServerSocket lắng nghe, điều gì đúng với các Socket đã accept trước đó?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Database tự bị xóa",
+            "Cần quản lý và đóng riêng các kết nối đã accept",
+            "Tất cả kết nối luôn tự biến mất ngay",
+            "Tất cả bài tự được nộp"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO NET 19 — Khi nhiều Client cùng truy cập một cấu trúc dữ liệu dùng chung, cần chú ý điều gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Tên tệp ảnh",
+            "Số ký tự trong tiêu đề cửa sổ",
+            "An toàn truy cập đồng thời",
+            "Chỉ màu nền giao diện"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO NET 20 — Vì sao gửi đáp án đúng và chấm điểm hoàn toàn tại Client là một hạn chế?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "TCP không hỗ trợ số thực",
+            "MySQL không lưu được điểm",
+            "JavaFX không có nút bấm",
+            "Client có thể bị sửa để đọc đáp án hoặc giả mạo điểm"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    },
+    {
+      "code": "JAVA",
+      "name": "DEMO - Java cơ bản",
+      "questions": [
+        {
+          "content": "DEMO JAVA 01 — Chỉ số của phần tử đầu tiên trong mảng Java là bao nhiêu?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "Bằng độ dài mảng"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO JAVA 02 — Cách phù hợp để so sánh nội dung hai String trong Java là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "So sánh địa chỉ IP",
+            "Dùng equals()",
+            "Luôn dùng ==",
+            "Dùng toán tử +"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO JAVA 03 — Kết quả biểu thức 7 / 2 khi cả hai toán hạng là int trong Java là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "4",
+            "Ngoại lệ chia cho 0",
+            "3",
+            "3.5"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO JAVA 04 — Từ khóa nào dùng để một lớp triển khai interface trong Java?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "extends chỉ dành cho interface",
+            "package",
+            "import",
+            "implements"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO JAVA 05 — Mục đích của constructor trong Java là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Khởi tạo đối tượng",
+            "Đóng mọi tiến trình Java",
+            "Tạo cổng TCP cố định",
+            "Chỉ dùng để in log"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO JAVA 06 — Kiểu nào thường dùng để biểu diễn thời gian tính bằng mili giây từ epoch?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "boolean",
+            "long",
+            "byte",
+            "char"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO JAVA 07 — ArrayList phù hợp nhất với mô tả nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Kiểu dữ liệu chỉ lưu khóa",
+            "Một luồng TCP",
+            "Danh sách có thể thay đổi kích thước",
+            "Mảng luôn có đúng bốn phần tử"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO JAVA 08 — HashMap lưu dữ liệu theo mô hình nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Chỉ hàng và cột giao diện",
+            "Chỉ một chuỗi duy nhất",
+            "Danh sách cổng đang mở",
+            "Cặp khóa và giá trị"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO JAVA 09 — Điều gì xảy ra khi gọi get(0) trên một ArrayList rỗng?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Ném IndexOutOfBoundsException",
+            "Trả về chuỗi rỗng trong mọi trường hợp",
+            "Tự tạo phần tử đầu",
+            "Trả về 0 trong mọi trường hợp"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO JAVA 10 — try-with-resources giúp ích gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Tự sao lưu MySQL",
+            "Tự đóng tài nguyên AutoCloseable khi rời khối",
+            "Tự tạo mật khẩu mới",
+            "Tự sửa mọi ngoại lệ"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO JAVA 11 — Khối finally thường được dùng cho mục đích gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Khai báo tên package",
+            "Thay thế mọi constructor",
+            "Thực hiện dọn dẹp khi rời khối try/catch",
+            "Chỉ chạy nếu phép chia thành công"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO JAVA 12 — Từ khóa private hỗ trợ nguyên tắc nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Chia sẻ mọi biến toàn cục",
+            "Tự động tuần tự hóa",
+            "Tăng số cổng mạng",
+            "Đóng gói dữ liệu"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO JAVA 13 — Một thành viên static thuộc về đâu?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Lớp thay vì từng đối tượng riêng lẻ",
+            "Chỉ đối tượng đầu tiên",
+            "Chỉ một nút JavaFX",
+            "Database MySQL"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO JAVA 14 — Kiểu trả về void biểu thị điều gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Phương thức không thể ném ngoại lệ",
+            "Phương thức không trả về giá trị",
+            "Phương thức luôn trả về null",
+            "Phương thức không có tham số"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO JAVA 15 — Phương thức isEmpty() của List kiểm tra điều gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Database có tồn tại hay không",
+            "Socket có đang kết nối hay không",
+            "Danh sách có không chứa phần tử hay không",
+            "Mọi chuỗi có rỗng hay không"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO JAVA 16 — List.of() tạo danh sách có đặc tính nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Luôn cho phép add()",
+            "Luôn chứa null",
+            "Luôn là LinkedList",
+            "Không hỗ trợ thay đổi cấu trúc bằng add/remove"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO JAVA 17 — IOException thuộc nhóm nào trong Java?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Ngoại lệ được kiểm tra (checked exception)",
+            "Kiểu số nguyên",
+            "Một loại giao diện JavaFX",
+            "Một bộ mã hóa ký tự"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO JAVA 18 — Phép gọi Integer.parseInt(\"abc\") có kết quả gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Trả về null",
+            "Ném NumberFormatException",
+            "Trả về 0",
+            "Trả về 3"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO JAVA 19 — Biểu thức lambda trong Java thường dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Mã hóa mật khẩu bằng TCP",
+            "Định nghĩa một package mới",
+            "Biểu diễn ngắn gọn việc triển khai một functional interface",
+            "Thay thế tên database"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO JAVA 20 — Vì sao cần dùng Platform.runLater() khi cập nhật JavaFX từ luồng mạng?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Tự động lưu bài vào MySQL",
+            "Đổi thread mạng thành socket",
+            "Tự tăng thời gian thi",
+            "Đưa việc cập nhật giao diện về JavaFX Application Thread"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    },
+    {
+      "code": "DB",
+      "name": "DEMO - Cơ sở dữ liệu",
+      "questions": [
+        {
+          "content": "DEMO DB 01 — Khóa chính của một bảng quan hệ có vai trò gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Xác định duy nhất một hàng",
+            "Luôn lưu tên người dùng",
+            "Luôn là một chuỗi dài",
+            "Thay thế mọi khóa ngoại"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO DB 02 — Khóa ngoại giúp bảo đảm điều gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Không cần khóa chính",
+            "Liên kết tham chiếu giữa các bảng theo ràng buộc",
+            "Mọi truy vấn đều nhanh hơn",
+            "Không cần transaction"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO DB 03 — PreparedStatement hỗ trợ cách truyền tham số nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Ghi dữ liệu bằng CSS",
+            "Gửi địa chỉ MAC làm câu SQL",
+            "Bind giá trị vào các placeholder ?",
+            "Nối trực tiếp mọi chuỗi người dùng vào SQL"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO DB 04 — Transaction giúp nhóm các thao tác dữ liệu như thế nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Luôn tự xóa bảng",
+            "Chỉ cho phép SELECT",
+            "Luôn bỏ qua khóa ngoại",
+            "Cùng commit hoặc rollback theo giao dịch"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO DB 05 — COMMIT có ý nghĩa gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Xác nhận các thay đổi của transaction",
+            "Hủy các thay đổi chưa commit",
+            "Đổi tên database",
+            "Sao chép giao diện"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO DB 06 — ROLLBACK thường dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Đóng mọi Client",
+            "Hủy thay đổi chưa commit của transaction",
+            "Xóa mọi bản sao lưu",
+            "Tăng ID tự sinh"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO DB 07 — Mệnh đề WHERE trong SELECT dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Định nghĩa cổng TCP",
+            "Chọn bảng mã giao diện",
+            "Lọc các hàng theo điều kiện",
+            "Đặt mật khẩu database"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO DB 08 — INNER JOIN thường chỉ trả về những hàng nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Mọi hàng bên trái dù không khớp",
+            "Chỉ hàng đầu tiên",
+            "Chỉ hàng có giá trị NULL",
+            "Những hàng có kết quả khớp theo điều kiện join"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO DB 09 — LEFT JOIN giữ lại điều gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Mọi hàng bên trái, kể cả khi không có hàng bên phải khớp",
+            "Chỉ các hàng bên phải",
+            "Chỉ hàng có điểm lớn nhất",
+            "Chỉ các cột khóa chính"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO DB 10 — ORDER BY dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 1,
+          "options": [
+            "Tự commit giao dịch",
+            "Sắp xếp kết quả truy vấn",
+            "Tạo khóa ngoại",
+            "Mở socket"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO DB 11 — COUNT(*) đếm đại lượng nào trong tập kết quả?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Số cột khóa chính",
+            "Số kết nối TCP",
+            "Số hàng",
+            "Số ký tự của tên bảng"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO DB 12 — Muốn kiểm tra một cột có giá trị NULL, điều kiện phù hợp là gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "= NULL luôn đúng",
+            "== NULL",
+            "LIKE NULL luôn đúng",
+            "IS NULL"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO DB 13 — AUTO_INCREMENT trong MySQL giúp ích gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Sinh giá trị số tăng cho cột theo cơ chế của MySQL",
+            "Bảo đảm ID không bao giờ có khoảng trống",
+            "Tự tăng điểm bài thi",
+            "Tự tạo tài khoản sinh viên"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO DB 14 — Sau INSERT, ứng dụng nên lấy ID tự sinh bằng cách nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Lấy số câu hỏi của đề",
+            "Đọc generated keys từ JDBC",
+            "Lấy số hàng cộng một",
+            "Lấy mã IP của máy"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO DB 15 — utf8mb4 của MySQL có ích cho nội dung nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Chỉ địa chỉ IPv4",
+            "Chỉ dữ liệu nhị phân",
+            "Văn bản Unicode, gồm tiếng Việt",
+            "Chỉ chữ số ASCII"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO DB 16 — UNIQUE constraint dùng để làm gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Bảo đảm mọi tên sinh viên đều khác nhau khi chưa khai báo",
+            "Tự sao lưu bảng",
+            "Tự mã hóa từng ô",
+            "Ràng buộc tính không trùng lặp theo quy tắc của hệ quản trị"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "content": "DEMO DB 17 — Vì sao UPDATE dữ liệu theo đối tượng thường cần WHERE theo khóa chính?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Giới hạn đúng hàng cần sửa",
+            "Để sửa mọi hàng nhanh hơn",
+            "Để bỏ qua transaction",
+            "Để tự đổi schema"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "content": "DEMO DB 18 — Trong Quizz, Archived = 1 thường biểu thị điều gì?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Socket đang mở",
+            "Bản ghi được lưu trữ và ẩn khỏi danh sách hoạt động",
+            "Bản ghi luôn đã bị xóa vật lý",
+            "Bài thi luôn được điểm tối đa"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "content": "DEMO DB 19 — Một script seed chạy lại không nhân đôi dữ liệu cần đặc tính nào?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Luôn DROP DATABASE trước khi chạy",
+            "Luôn lấy COUNT(*) làm khóa chính",
+            "Kiểm tra định danh, phạm vi và nội dung trước khi tái sử dụng",
+            "Chỉ dùng INSERT không kiểm tra"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "content": "DEMO DB 20 — Vì sao cần sao lưu trước khi thêm dữ liệu demo vào database đang sử dụng?",
+          "chapter": "Kiến thức nền tảng",
+          "difficulty": 2,
+          "options": [
+            "Để thay thế mọi kiểm tra khóa ngoại",
+            "Để tự xác thực sinh viên",
+            "Để tự bật cổng TCP",
+            "Có bản phục hồi và đối chiếu nếu thao tác gặp sự cố"
+          ],
+          "correctIndex": 3
+        }
+      ]
+    }
+  ]
+}

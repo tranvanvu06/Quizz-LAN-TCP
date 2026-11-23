@@ -1,0 +1,5 @@
+# Copy to database.properties (ignored by Git), then fill in the local password.
+# Alternatively use QUIZZ_DB_URL, QUIZZ_DB_USER and QUIZZ_DB_PASSWORD.
+db.url=jdbc:mysql://127.0.0.1:3306/QuizzDB
+db.user=quizz_app
+db.password=
