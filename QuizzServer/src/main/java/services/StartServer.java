@@ -14,8 +14,17 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 public final class StartServer implements AutoCloseable {
     private final ExamEngine engine;private final ServerSocket listener;private final int hostId;
     private final Set<Socket> sockets=ConcurrentHashMap.newKeySet();
-    private final ExecutorService workers=new ThreadPoolExecutor(0,64,30,TimeUnit.SECONDS,new SynchronousQueue<>(),r->{Thread t=new Thread(r,"quizz-socket-reader");t.setDaemon(true);return t;});
+    private final ExecutorService workers=new ThreadPoolExecutor(0,readerLimit(),30,TimeUnit.SECONDS,new SynchronousQueue<>(),r->{Thread t=new Thread(r,"quizz-socket-reader");t.setDaemon(true);return t;});
     private final Thread acceptThread;
+    /** Per-listener concurrent socket readers; default remains 64. */
+    static int readerLimit() {
+        String value=System.getProperty("quizz.socket.maxReaders","64");
+        try {
+            int limit=Integer.parseInt(value);
+            if(limit>=1 && limit<=64)return limit;
+        }catch(NumberFormatException ignored){}
+        throw new IllegalArgumentException("quizz.socket.maxReaders must be an integer between 1 and 64");
+    }
     public StartServer(ExamEngine engine,ServerSocket listener,int hostId) {
         this.engine=engine;this.listener=listener;this.hostId=hostId;
         acceptThread=new Thread(this::accept,"quizz-accept-"+listener.getLocalPort());acceptThread.setDaemon(true);

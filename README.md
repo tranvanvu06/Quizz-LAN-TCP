@@ -32,6 +32,8 @@ Client không cần cấu hình hoặc kết nối MySQL trong luồng thi. PIN 
 
 ## Build
 
+**Gửi cho thành viên 2:** làm theo [hướng dẫn clone, thử một máy và hai Client cùng ca qua LAN](docs/thu-hai-may-lan.md). Có lệnh Ubuntu/Windows cho Client và cách dùng DEMO riêng, không cần dữ liệu hay mật khẩu từ máy chủ để build.
+
 Yêu cầu JDK 17, Maven và môi trường desktop hỗ trợ JavaFX. Trên Ubuntu cần thư viện GTK/đồ họa của JavaFX; kiểm thử database cần sẵn các công cụ MySQL, không được script tự cài.
 
 ```bash
@@ -106,3 +108,9 @@ Xem [giao thức v2](docs/protocol-v2.md), [migration](docs/migration-v2.md) và
 TCP hiện chưa có TLS. Chỉ dùng trong mạng được kiểm soát; bcrypt bảo vệ hash lưu trong database, không mã hóa đường truyền. IP, heartbeat và sự kiện mất focus không chứng minh danh tính máy vật lý hoặc hành vi gian lận; ứng dụng không điều khiển hệ điều hành hay giám sát màn hình từ xa. Chưa có quy trình quản lý tài khoản thật hoàn chỉnh hoặc duyệt/chặn Client Agent theo định danh cài đặt.
 
 Các tiện ích triển khai/vệ sinh dữ liệu có guard riêng và cần được đọc trước khi sử dụng; không chạy chúng như bước khởi động mặc định. SQL/dữ liệu cá nhân, backup và báo cáo của môi trường triển khai cũ không nằm trong bản xuất bản này.
+
+### Nghiệm thu báo cáo (DEMO tách biệt)
+
+Giới hạn mặc định là 64 reader trên mỗi listener TCP, không phải tổng số luồng JVM. Có thể đặt `-Dquizz.socket.maxReaders=24` trước `-jar` để thử ngưỡng 24; chỉ chấp nhận số nguyên 1–64. Không cần sửa cấu hình JDBC thật.
+
+Sau `mvn -DskipTests package`, chạy `python3 scripts/report/run-report-acceptance.py --output /duong/dan/rieng/thu-muc-moi`. Công cụ tạo MySQL/schema DEMO mới bên ngoài repository, thử 20/24 phiên TCP và Client thứ 25, nộp lặp, rồi chờ deadline thật 60 giây cho ACTIVE offline và SUSPENDED. Không đọc cấu hình QuizzDB; không trỏ phép thử vào dữ liệu thật. Chỉ chia sẻ thư mục `evidence/`, không chia sẻ cấu hình, credential hoặc data directory được tạo riêng. Thử trên một máy không chứng minh LAN hai máy.
