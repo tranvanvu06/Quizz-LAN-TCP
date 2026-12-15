@@ -1,0 +1,50 @@
+{
+  "catalog": "QuizzTest_clientui_01c06fb3",
+  "sessions": [
+    {
+      "HostExamID": 1,
+      "SubmissionCount": 1
+    },
+    {
+      "HostExamID": 2,
+      "SubmissionCount": 0
+    },
+    {
+      "HostExamID": 3,
+      "SubmissionCount": 1
+    }
+  ],
+  "attempts": [
+    {
+      "AttemptID": 1,
+      "HostExamID": 3,
+      "UID": 1,
+      "State": "SUBMITTED",
+      "Revision": 10,
+      "Score": 0.16,
+      "FinalReason": "MANUAL",
+      "SubmissionID": 1
+    },
+    {
+      "AttemptID": 2,
+      "HostExamID": 1,
+      "UID": 2,
+      "State": "SUBMITTED",
+      "Revision": 11,
+      "Score": 9,
+      "FinalReason": "MANUAL",
+      "SubmissionID": 2
+    },
+    {
+      "AttemptID": 3,
+      "HostExamID": 2,
+      "UID": 1,
+      "State": "ACTIVE",
+      "Revision": 0,
+      "Score": null,
+      "FinalReason": null,
+      "SubmissionID": null
+    }
+  ],
+  "note": "Read-only snapshot after both manual submissions and repeated SUBMIT, before the final offline deadline completed. EXPIRED was subsequently verified by authenticated Client state; see checks.json and screenshot 16."
+}

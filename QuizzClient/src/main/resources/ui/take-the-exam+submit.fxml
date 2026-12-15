@@ -1,17 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import javafx.geometry.Insets?>
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TestHostExam" stylesheets="@../css/style.css" styleClass="background,v2-client">
-<children><VBox spacing="10" AnchorPane.topAnchor="20" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30">
-<Label fx:id="lb_ExamInfo" style="-fx-font-size:20px;-fx-font-weight:bold;" wrapText="true"/><Label fx:id="lb_TimeRange" wrapText="true"/>
-<Label fx:id="lb_Countdown" style="-fx-font-size:24px;"/><Label fx:id="lb_SaveStatus" wrapText="true"/>
-<StackPane VBox.vgrow="ALWAYS"><children>
-<StackPane fx:id="StackPane_DoHostExam"><children><BorderPane>
-<top><VBox spacing="12"><Label text="Chọn một đáp án mỗi câu. Mỗi thay đổi được gửi lưu; chỉ tính các đáp án Server đã nhận trước hạn." wrapText="true"/><FlowPane fx:id="FlowPane_Question" hgap="8" vgap="8"/></VBox></top>
-<center><ScrollPane fitToWidth="true"><content><VBox spacing="18"><padding><Insets top="20" bottom="20"/></padding><Label fx:id="lb_Question" wrapText="true" style="-fx-font-size:18px;-fx-font-weight:bold;" minHeight="-Infinity"/><VBox fx:id="VBox_Answer" spacing="14"/></VBox></content></ScrollPane></center>
-<bottom><Button fx:id="btn_SubmitExam" text="Nộp bài" onAction="#btn_Submit" styleClass="button-xanhdam" prefHeight="42" prefWidth="200"/></bottom>
-</BorderPane></children></StackPane>
-<StackPane fx:id="StackPane_ResultHostExam" visible="false"><children><VBox alignment="CENTER" spacing="24"><Label fx:id="lb_ResultStatus" style="-fx-font-size:20px;" wrapText="true"/><Label fx:id="lb_ScoreStudent" style="-fx-font-size:24px;"/><Button text="Hoàn tất" onAction="#btn_ExportSubmission"/></VBox></children></StackPane>
-</children></StackPane>
-<HBox spacing="12"><Button text="Đọc trạng thái Server" onAction="#btn_Refresh"/><Button text="Về đăng nhập / khôi phục" onAction="#btn_Reconnect"/></HBox>
-<Label text="Thời gian chạy tại Server kể cả khi mất mạng/đóng Client. Mất focus chỉ là sự kiện quan sát, không phải kết luận gian lận." wrapText="true"/>
-</VBox></children></AnchorPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TestHostExam" stylesheets="@../css/client.css" styleClass="client-root">
+ <top><HBox alignment="CENTER_LEFT" spacing="22" styleClass="exam-header">
+  <Label text="Q / Quizz" styleClass="brand"/>
+  <VBox spacing="5" HBox.hgrow="ALWAYS" minWidth="100"><Label fx:id="lb_ExamInfo" maxWidth="Infinity" styleClass="exam-title"/><Label fx:id="lb_TimeRange" maxWidth="Infinity" styleClass="small,muted"/></VBox>
+  <VBox spacing="4" alignment="CENTER_RIGHT" minWidth="160" maxWidth="240"><Label text="SINH VIÊN" styleClass="eyebrow"/><Label fx:id="studentIdentity" maxWidth="240" styleClass="identity"/></VBox>
+ </HBox></top>
+ <center><StackPane styleClass="exam-stage">
+  <HBox fx:id="StackPane_DoHostExam" spacing="22" maxWidth="1560">
+   <VBox spacing="16" HBox.hgrow="ALWAYS" minWidth="400" styleClass="card,question-card">
+    <HBox alignment="CENTER_LEFT" spacing="12"><Label fx:id="questionOrdinal" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><Label text="Chọn một đáp án" styleClass="small,muted"/></HBox>
+    <ScrollPane fx:id="questionScroll" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="question-scroll"><content><VBox spacing="22"><Label fx:id="lb_Question" wrapText="true" minHeight="-Infinity" styleClass="question-text"/><VBox fx:id="VBox_Answer" spacing="12"/></VBox></content></ScrollPane>
+    <Button fx:id="clearChoice" text="Bỏ lựa chọn" onAction="#clearAnswer" styleClass="quiet"/>
+    <Separator/>
+    <HBox spacing="12" alignment="CENTER_LEFT"><Button fx:id="previousQuestion" text="←  Câu trước" onAction="#previous"/><Region HBox.hgrow="ALWAYS"/><Button fx:id="nextQuestion" text="Câu tiếp  →" onAction="#next"/></HBox>
+   </VBox>
+   <VBox spacing="8" prefWidth="310" minWidth="290" maxWidth="330" styleClass="card,sidebar">
+    <VBox spacing="1"><Label text="THỜI GIAN CÒN LẠI" styleClass="eyebrow"/><Label fx:id="lb_Countdown" styleClass="countdown"/><Label fx:id="timerHint" wrapText="true" styleClass="small,muted"/></VBox>
+    <Separator/>
+    <VBox spacing="4"><Label fx:id="progressText" styleClass="strong"/><ProgressBar fx:id="answerProgress" maxWidth="Infinity"/><Label fx:id="remainingText" styleClass="small,muted"/></VBox>
+    <VBox spacing="6"><Button fx:id="jumpUnanswered" text="Đến câu chưa trả lời" onAction="#unanswered" maxWidth="Infinity" styleClass="small"/><CheckBox fx:id="onlyUnanswered" text="Chỉ hiện câu chưa trả lời" onAction="#filterQuestions" styleClass="small"/></VBox>
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minHeight="42" styleClass="grid-scroll"><content><FlowPane fx:id="FlowPane_Question" hgap="8" vgap="8" prefWrapLength="248"/></content></ScrollPane>
+    <VBox spacing="2" minHeight="-Infinity"><Label text="○ Chưa trả lời    ✓ Đã trả lời" styleClass="small,muted" minHeight="-Infinity"/><Label text="› Đang xem: viền xanh" styleClass="small,muted" minHeight="-Infinity"/></VBox>
+    <VBox spacing="3"><Label fx:id="connectionStatus" styleClass="small" wrapText="true"/><Label fx:id="lb_SaveStatus" wrapText="true" minHeight="30" styleClass="save-status"/></VBox>
+    <Button fx:id="btn_SubmitExam" text="Nộp bài" onAction="#btn_Submit" maxWidth="Infinity" styleClass="primary,submit"/>
+   </VBox>
+  </HBox>
+  <VBox fx:id="stateCard" maxWidth="640" maxHeight="-Infinity" spacing="18" alignment="CENTER" styleClass="card,state-card">
+   <Label fx:id="stateSymbol" text="Q" styleClass="state-symbol"/>
+   <Label fx:id="lb_ResultStatus" wrapText="true" textAlignment="CENTER" styleClass="state-title"/>
+   <Label fx:id="stateIdentity" wrapText="true" textAlignment="CENTER" styleClass="strong"/>
+   <Label fx:id="lb_ScoreStudent" wrapText="true" textAlignment="CENTER" styleClass="score"/>
+   <Label fx:id="stateDetail" wrapText="true" textAlignment="CENTER" styleClass="muted"/>
+   <Button fx:id="finishButton" text="Hoàn tất" onAction="#btn_ExportSubmission" styleClass="primary"/>
+  </VBox>
+ </StackPane></center>
+ <bottom><VBox spacing="8" styleClass="support-bar"><HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="supportStatus" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="small,muted"/><Button fx:id="refreshButton" text="Đọc trạng thái Server" onAction="#btn_Refresh" styleClass="quiet,small"/><Button fx:id="btn_Reconnect" text="Đăng nhập / khôi phục" onAction="#btn_Reconnect" styleClass="quiet,small"/></HBox><Label text="Thời gian chạy trên Server kể cả khi mất mạng. Chỉ đáp án đã xác nhận trước hạn được tính. Mất focus là sự kiện quan sát." wrapText="true" styleClass="small,muted"/></VBox></bottom>
+</BorderPane>

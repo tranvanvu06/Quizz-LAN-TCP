@@ -1,0 +1,23 @@
+{
+  "seq" : 4,
+  "rows" : [ {
+    "AttemptID" : 1,
+    "State" : "SUBMITTED",
+    "Score" : 0.16,
+    "Revision" : 10,
+    "StudentID" : "DEMO000001",
+    "FullName" : "DEMO Sinh viên 01",
+    "ConnectionID" : "a8f2aa42-c51a-4f2a-9773-ded0134d3af2",
+    "SourceIP" : "127.0.0.1",
+    "ConnectedAt" : 1797304435631,
+    "LastSeen" : 1797304436552,
+    "DisconnectedAt" : null,
+    "LeaveCount" : 3,
+    "SessionState" : "RUNNING",
+    "DeadlinePassed" : false,
+    "SavedCount" : 2,
+    "Online" : true,
+    "RemainingSeconds" : 7183
+  } ],
+  "ok" : true
+}

@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?><?import javafx.scene.layout.*?><?import javafx.geometry.Insets?>
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Connect_Server" stylesheets="@../css/style.css" styleClass="background,v2-client">
-<children><ScrollPane fitToWidth="true" AnchorPane.topAnchor="30" AnchorPane.bottomAnchor="30" AnchorPane.leftAnchor="70" AnchorPane.rightAnchor="70"><content><VBox spacing="12" maxWidth="780">
-<Label text="Quizz — Xác thực và khôi phục bài" style="-fx-font-size:24px;-fx-font-weight:bold;"/>
-<Label text="Giám thị mở cổng, sau đó bắt đầu ca. Lấy tài khoản từ đúng nhóm dự thi. Đăng nhập lại sẽ đọc cùng bài/deadline đã lưu, không đặt lại thời gian." wrapText="true"/>
-<Label text="Mã sinh viên"/><TextField fx:id="tf_StudentID_Connect" promptText="Ví dụ: DEMO000001"/>
-<Label text="Mật khẩu tài khoản thi"/><PasswordField fx:id="pf_Password_Connect" promptText="Do giám thị cấp; khác PIN workspace"/>
-<HBox spacing="16"><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="IP Server"/><TextField fx:id="tf_IPAdresss_Connect" text="127.0.0.1"/></VBox><VBox spacing="8"><Label text="Cổng TCP"/><TextField fx:id="tf_Port_Connect" text="2000"/></VBox></HBox>
-<Label text="Mã ca (HostExamID) để đối chiếu"/><TextField fx:id="tf_HostExamID_Connect" promptText="Lấy Ca #ID trên Server. Để trống sẽ đối chiếu ca đã ghi nhớ ở IP/cổng này."/>
-<Label text="Ứng dụng chuyển fullscreen khi bắt đầu bài và ghi nhận mất/nhận focus, thu nhỏ/khôi phục, thoát/vào fullscreen và yêu cầu đóng. Không xác định được bạn mở ứng dụng nào; không tự đánh trượt vì mất focus." wrapText="true"/>
-<CheckBox fx:id="cb_ObservationConsent" text="Tôi đã đọc thông báo ghi nhận sự kiện cửa sổ và quy tắc thời gian." wrapText="true"/>
-<Button text="Xác thực / tiếp tục bài" onAction="#btn_StartExam_Connect" styleClass="button-xanhdam"/>
-<Label fx:id="lb_ConnectStatus" wrapText="true"/>
-<Label text="Chưa mở cổng hoặc sai IP/cổng: kiểm tra Server. Sai mật khẩu/mã/nhóm: hỏi giám thị. Nếu cổng phục vụ ca mới, đối chiếu và nhập đúng HostExamID mới; không tự khôi phục theo riêng IP." wrapText="true"/>
-</VBox></content></ScrollPane></children></AnchorPane>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Connect_Server" stylesheets="@../css/client.css" styleClass="client-root">
+ <ScrollPane fx:id="loginScroll" fitToWidth="true" styleClass="page-scroll"><content><StackPane fx:id="loginStage" styleClass="login-stage">
+  <VBox maxWidth="580" spacing="7" styleClass="card,login-card">
+   <Label text="Q / Quizz" styleClass="brand"/>
+   <Label text="Đăng nhập bài thi" styleClass="page-title"/>
+   <Label text="Kết nối ca thi trên mạng LAN, hoặc tiếp tục bài đã lưu." wrapText="true" styleClass="muted"/>
+   <Label fx:id="lb_ConnectStatus" wrapText="true" styleClass="status-message" visible="false" managed="false"/>
+   <Label text="Mã sinh viên"/><TextField fx:id="tf_StudentID_Connect" promptText="Ví dụ: DEMO000001" onAction="#btn_StartExam_Connect"/>
+   <Label fx:id="studentError" styleClass="field-error" visible="false" managed="false"/>
+   <Label text="Mật khẩu tài khoản thi"/><PasswordField fx:id="pf_Password_Connect" promptText="Mật khẩu do giám thị cấp" onAction="#btn_StartExam_Connect"/>
+   <Label fx:id="passwordError" styleClass="field-error" visible="false" managed="false"/>
+   <HBox spacing="12"><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="IP / tên máy Server"/><TextField fx:id="tf_IPAdresss_Connect" onAction="#btn_StartExam_Connect"/></VBox><VBox spacing="8" prefWidth="120"><Label text="Cổng TCP"/><TextField fx:id="tf_Port_Connect" onAction="#btn_StartExam_Connect"/></VBox></HBox>
+   <Label fx:id="endpointError" wrapText="true" styleClass="field-error" visible="false" managed="false"/>
+   <Label text="Mã ca thi"/><TextField fx:id="tf_HostExamID_Connect" promptText="Mã ca được giám thị cung cấp" onAction="#btn_StartExam_Connect"/>
+   <Label fx:id="hostError" wrapText="true" styleClass="field-error" visible="false" managed="false"/>
+   <Label text="Để trống mã ca: đối chiếu ca đã ghi nhớ tại IP/cổng này. Khi giám thị mở ca mới, cần nhập đúng mã ca mới." wrapText="true" styleClass="small,muted"/>
+   <VBox spacing="5" styleClass="notice"><Label text="Trước khi bắt đầu" styleClass="strong"/><Label text="Bài thi chuyển sang toàn màn hình. Ứng dụng ghi nhận mất/nhận focus, thu nhỏ/khôi phục, vào/thoát fullscreen và yêu cầu đóng. Không xác định ứng dụng bạn mở; không tự đánh trượt vì mất focus." wrapText="true" styleClass="small"/><Label text="Thời gian tiếp tục chạy trên Server khi mất mạng hoặc đóng Client. Đăng nhập lại đúng ca để khôi phục đáp án đã được xác nhận và hạn giờ ban đầu." wrapText="true" styleClass="small"/></VBox>
+   <CheckBox fx:id="cb_ObservationConsent" text="Tôi đã đọc thông báo và quy tắc thời gian." wrapText="true"/>
+   <Label fx:id="consentError" styleClass="field-error" visible="false" managed="false"/>
+   <Button fx:id="loginButton" text="Đăng nhập / Tiếp tục bài" onAction="#btn_StartExam_Connect" maxWidth="Infinity" styleClass="primary"/>
+  </VBox>
+ </StackPane></content></ScrollPane>
+</StackPane>

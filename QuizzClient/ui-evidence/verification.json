@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-15",
+  "branch": "feature/lan-exam-development",
+  "head": "331dafc7232c14f44c9d107683a1af69e4732a4e",
+  "baselineTests": 6,
+  "finalTests": 9,
+  "guiSuite": "PASS",
+  "isolatedCatalog": "QuizzTest_clientui_01c06fb3",
+  "protectedFilesChecked": 224,
+  "changedProtectedFiles": [],
+  "productionDatabaseAccessed": false,
+  "serverAndCommonChanged": false,
+  "oldClientJarChanged": false,
+  "ownedFinalTestProcessesCleaned": true,
+  "windowsTested": false,
+  "twoPhysicalMachinesTested": false,
+  "jarSha256": "4b8faca7bfaa757a2650870c83f3cc3d6ac186b4ce8b78d6428e4c4c06bf98ea",
+  "jarMatchesSourcesAndCompiledClasses": true,
+  "images": {
+    "01-login-1366.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "ffc37a74906537a3cec7dea8b2f70fe80a24f016c0c4d3121816b4b0334754fa"
+    },
+    "02-auth-error.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "2af7dadfaa7e897de5f6294052b0a8ba1f66d117b471d11c1ef961752060a17f"
+    },
+    "03-waiting.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "f01cbff8fb46ef705087647635f330f81f2f9a35ed9538f66c1a96a7de996f02"
+    },
+    "04-exam-64-long-1366.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "6f78e5d527417ec53c01ca7a306253f213a029c16c893e7e7ea3a65e7c4a0d49"
+    },
+    "05-exam-64-1920.png": {
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8852e6f7a823d46f1bb432bda8c6c529ca506b9cb803e9e497ac3aa242712156"
+    },
+    "06-suspended.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "768866415f942f96eede42cdadd07324ec74c50806f9871f65f3ca2f6d9a1d24"
+    },
+    "07-disconnected.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "76fc15de3a88d98bfa70e473117800b7c2fc252b912f0df6aed7759910c729a1"
+    },
+    "08-submit-unknown.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "bdc092dd2ce9a88a17ed0e6671dbd7b2f9ac088b20cadc011e7f5a8f3d203427"
+    },
+    "09-result-restored.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "641fcac0c146da02624599bbe9ae0079d56aa2312dc288517ec6b2a0ea6c993c"
+    },
+    "10-exam-10-1366.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "e005c004ee4095ef5061f9cf780e3c752cae3524cbf58dacf5a85f652fc94f2f"
+    },
+    "11-exam-10-1920.png": {
+      "width": 1920,
+      "height": 1080,
+      "sha256": "192d8c26442a1a31f40a71b3fe99abb2a58226e1e37d807e926a4d0f67b2e922"
+    },
+    "12-result-normal.png": {
+      "width": 1920,
+      "height": 1080,
+      "sha256": "041b2d17f7e78fe93bfb389fd7b926c4fa924d7a93857c64395fabb92537efa5"
+    },
+    "13-exam-24-1366.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "12f207433bc54e5e0df53eed930c2ec10b177aba3d9d9a016e6be0884d3b6d66"
+    },
+    "14-exam-24-1920.png": {
+      "width": 1920,
+      "height": 1080,
+      "sha256": "daab1559de404583c1438374aa89c05572a0e28f248f1ba384ade910df9e567c"
+    },
+    "15-deadline-await-confirmation.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "b70a90a35560287c365b0c08bb0f3c1c0924b66d1a8a2f49f38110a0c7129d37"
+    },
+    "16-deadline-official-result.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "71687d9da11b1bc9466d46245c2fdaf3b98824581295e9c050a1683f6fe42088"
+    },
+    "17-grid-current-answered-64.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "83559a07ad81785d4e63e105911f6a167b5ad8d40aa97884d0690e6fbc0561da"
+    },
+    "18-complete-progress-10.png": {
+      "width": 1366,
+      "height": 768,
+      "sha256": "da84742018ff2e2944335af3ba0a9485c4acd6ef18a4882f8154a58ae54978f2"
+    },
+    "19-exam-desktop-workarea.png": {
+      "width": 1366,
+      "height": 690,
+      "sha256": "f4eb17a0b9305853f81c1c61d81402e9a94ead3d1eff451d21038c2ea8f3a383"
+    }
+  }
+}

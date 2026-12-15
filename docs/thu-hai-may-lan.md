@@ -1,5 +1,7 @@
 # TV2 clone và thử Quizz v2 trên hai máy
 
+**Client mới:** nếu TV2 chỉ cần Client giao diện hai cột, dùng [clone/build Client mới](CHAY-CLIENT-MOI.md); không cần MySQL hoặc build Server. Các lệnh build toàn project bên dưới vẫn tạo Client mới tại `bin`.
+
 Hai lượt độc lập: (A) TV2 chạy Server + Client trên máy của mình với dữ liệu giả mới; (B) máy A chạy một Server và một Client, máy B chỉ chạy Client thứ hai, cùng vào một ca trên A. Hai Client dùng **hai tài khoản khác nhau thuộc cùng nhóm**.
 
 ## 1. Clone và build trên mỗi máy
@@ -54,8 +56,8 @@ Thao tác:
 1. Server: kiểm tra nhãn database là `QuizzTest_*`, Schema V002; chọn DHSG, nhập PIN từ file riêng và tên giám thị.
 2. **Đề thi → Bỏ bộ lọc → DEMO - Lập trình mạng - Đề 01 → Chi tiết → Mở ca cho đề này**.
 3. Chọn **DEMO - Nhóm 01**, thời lượng 10 phút, cổng TCP còn trống (ví dụ `2001`) → **Mở ca thi — bắt đầu lắng nghe**. Ghi HostExamID thực tế; ca phải WAITING.
-4. Client: StudentID `DEMO000001`, mật khẩu cùng dòng trong CSV; IP `127.0.0.1`, cổng đã mở, HostExamID vừa ghi → xác nhận thông báo → **Xác thực / tiếp tục bài**.
-5. Khi vào phòng chờ, Server **Bắt đầu tính giờ**. Chọn đáp án, chờ **Đã lưu — Server đã xác nhận**, nộp và chờ kết quả.
+4. Client: StudentID `DEMO000001`, mật khẩu cùng dòng trong CSV; IP `127.0.0.1`, cổng đã mở, HostExamID vừa ghi → xác nhận thông báo → **Đăng nhập / Tiếp tục bài**.
+5. Khi vào phòng chờ, Server **Bắt đầu tính giờ**. Chọn đáp án, chờ **Đã lưu trên Server**, nộp và chờ kết quả.
 6. Server: **Chi tiết đề → Xem bài nộp theo ca → đúng Ca #ID → Chi tiết bài nộp**. Đối chiếu sinh viên và điểm.
 
 ## 3. Lượt B — hai Client cùng một Server trên LAN

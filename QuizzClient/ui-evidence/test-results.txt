@@ -1,0 +1,38 @@
+BASELINE: 6 tests, 0 failures/errors.
+FINAL BUILD: SUCCESS; 9 tests, 0 failures/errors.
+
+CAPTURE 01-login-1366
+CAPTURE 02-auth-error
+CAPTURE 03-waiting
+PASS Login validation, wrong password, verified ID, WAITING without questions/countdown/save claim
+PASS Real Server start enters fullscreen using existing tracker
+CAPTURE 04-exam-64-long-1366
+PASS Real keyboard Space/Tab and whole-row mouse selection send exactly one change
+PASS Rapid choice and delayed old ACK preserve latest local selection; actual question/answer IDs
+CAPTURE 05-exam-64-1920
+CAPTURE 17-grid-current-answered-64
+PASS 64-grid, independent scrolling, clear/progress, ordinal, next/previous/filter and render without network writes at both sizes
+CAPTURE 06-suspended
+PASS Suspended card ungraded; actual proctor allow + AUTH restores same attempt/deadline/answers
+CAPTURE 07-disconnected
+PASS Native Enter in confirmation sends no SUBMIT; cancel is the default and initial focus
+CAPTURE 08-submit-unknown
+CAPTURE 09-result-restored
+PASS Offline/reconnect preserve deadline; submit confirmation defaults cancel, warns pending saves, lost SUBMIT response stays unknown, AUTH restores official result, repeat submit stable
+CAPTURE 10-exam-10-1366
+CAPTURE 19-exam-desktop-workarea
+CAPTURE 11-exam-10-1920
+CAPTURE 18-complete-progress-10
+PASS All answered progress disables jump; clearing one restores progress and unanswered navigation
+CAPTURE 12-result-normal
+PASS Second student has fresh identity/answers; 10-question layouts; submit with unanswered questions returns official score
+CAPTURE 13-exam-24-1366
+CAPTURE 14-exam-24-1920
+CAPTURE 15-deadline-await-confirmation
+CAPTURE 16-deadline-official-result
+PASS 24-question layouts; real 60-second deadline while offline, no local grade, AUTH restores EXPIRED with original deadline
+CLIENT_UI_SMOKE_PASS
+
+DEMO Server stopped; private MySQL cleanly stopped.
+Protected files checked: 224; changed: 0.
+JAR matches current resources and compiled classes.

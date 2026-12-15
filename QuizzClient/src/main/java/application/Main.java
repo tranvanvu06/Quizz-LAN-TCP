@@ -25,8 +25,8 @@ public class Main extends Application {
 			Parent root = (Parent) loader.load();
 			Scene scene = new Scene(root, UiConstants.ScreenSize.WIDTH, UiConstants.ScreenSize.HEIGHT);
 
-			primaryStage.setMinWidth(1300);
-			primaryStage.setMinHeight(900);
+			primaryStage.setMinWidth(1000);
+			primaryStage.setMinHeight(650);
 			primaryStage.setScene(scene);
 			primaryStage.setMaximized(true);
 			primaryStage.setFullScreenExitKeyCombination(KeyCombination.NO_MATCH);

@@ -4,6 +4,19 @@
 
 Ứng dụng desktop JavaFX gồm Server dành cho giám thị và Client dành cho sinh viên. Đây là bản phát triển tiếp từ [ttasc/Quizz](https://github.com/ttasc/Quizz), giữ lại mô hình quản lý dữ liệu và tài nguyên giao diện gốc. Xem [NOTICE](NOTICE) về nguồn gốc và quyền sử dụng; repository không tự gán giấy phép MIT cho mã nguồn kế thừa.
 
+## Client giao diện mới — 15/12/2026
+
+Thành viên 2 xem [hướng dẫn clone/build Client mới cho Ubuntu và Windows](docs/CHAY-CLIENT-MOI.md). Có giao diện thi hai cột, lưới câu đã trả lời/chưa trả lời, tiến độ và trạng thái lưu theo xác nhận Server.
+
+```bash
+git clone https://github.com/tranvanvu06/Quizz-LAN-TCP.git
+cd Quizz-LAN-TCP
+mvn -pl QuizzClient -am verify "-Dclient.jar.output=dist/QuizzClient.jar"
+java -Xmx256m -jar QuizzClient/dist/QuizzClient.jar
+```
+
+Client không cần MySQL. Nhập IP LAN, cổng, mã ca và tài khoản được máy Server cấp; hai Client dùng hai tài khoản khác nhau trong cùng nhóm. [Hướng dẫn UI](QuizzClient/UI-CLIENT.md) · [Ảnh và kết quả kiểm thử](QuizzClient/ui-evidence/README.md).
+
 ## Công nghệ và cấu trúc
 
 - Java 17, Maven, JavaFX 21; MySQL 8 và JDBC ở Server.
