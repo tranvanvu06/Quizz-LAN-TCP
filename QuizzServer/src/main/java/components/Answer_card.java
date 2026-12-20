@@ -20,6 +20,7 @@ public class Answer_card {
     private Button button = new Button();
 
     public Answer_card(Answer answer) {
+        hBox.setUserData(answer);
         checkBox.setSelected(answer.isCorrect());
 
         textField.setText(answer.getContent());
@@ -79,6 +80,11 @@ public class Answer_card {
         String styleTextField = "-fx-font-size: 15px; -fx-font-family:System; ";
         textField.getStyleClass().add("round-layout");
         textField.setStyle(styleTextField);
+        javafx.scene.control.Tooltip fullChoice = new javafx.scene.control.Tooltip();
+        fullChoice.setWrapText(true);
+        fullChoice.setMaxWidth(500);
+        fullChoice.textProperty().bind(textField.textProperty());
+        textField.setTooltip(fullChoice);
         textField.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         textField.setFocusTraversable(true);
         textField.setCacheShape(true);

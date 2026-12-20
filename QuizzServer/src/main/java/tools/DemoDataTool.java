@@ -96,7 +96,9 @@ public final class DemoDataTool {
             List<Integer> ids=new ArrayList<>();
             for(JsonElement item:subject.getAsJsonArray("questions")) {
                 JsonObject question=item.getAsJsonObject();
-                List<Map<String,Object>> existing=rows("SELECT * FROM Questions WHERE SubjectID=? AND Content=?",subjectId,question.get("content").getAsString());
+                String originalContent=question.get("content").getAsString();
+                String normalizedContent=QuestionPrefix.normalize(originalContent);
+                List<Map<String,Object>> existing=rows("SELECT * FROM Questions WHERE SubjectID=? AND (Content=? OR Content=?)",subjectId,originalContent,normalizedContent);
                 if(existing.size()>1) throw new IllegalStateException("Duplicate DEMO question identity.");
                 Map<String,Object> fields=map("SubjectID",subjectId,"Chapter",question.get("chapter").getAsString(),"Difficulty",question.get("difficulty").getAsInt(),
                         "Content",question.get("content").getAsString(),"Archived",false);
@@ -110,6 +112,9 @@ public final class DemoDataTool {
                     added.merge("Questions",1,Integer::sum);
                 } else {
                     id=((Number)existing.get(0).get("QuestionID")).intValue();
+                    // A reviewed prefix-only cleanup preserves identity. Reuse it without
+                    // reverting Content or creating a second question with the old label.
+                    if(normalizedContent.equals(existing.get(0).get("Content")))fields.put("Content",normalizedContent);
                     check("Questions",existing.get(0),fields);
                     if(!JsonParser.parseString(existing.get(0).get("Answers").toString()).equals(answers(question,id)))
                         throw new IllegalStateException("DEMO answer content differs; existing rows were not overwritten.");

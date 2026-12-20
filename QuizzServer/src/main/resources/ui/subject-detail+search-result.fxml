@@ -20,10 +20,11 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="540.0" minWidth="760.0" prefHeight="540.0" prefWidth="760.0" styleClass="background" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.Subject_controller">
    <children>
+      <AnchorPane style="-fx-background-color: white;" prefHeight="55" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"/>
       <Separator layoutX="10.0" layoutY="67.0" prefHeight="1.0" prefWidth="960.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="52.0" />
-      <Label layoutX="260.0" layoutY="17.0" prefHeight="26.0" text="Môn và ngân hàng câu hỏi" AnchorPane.leftAnchor="56.0" AnchorPane.topAnchor="13.0" wrapText="true">
+      <Label styleClass="page-title" layoutX="260.0" layoutY="17.0" prefHeight="32.0" text="Môn và ngân hàng câu hỏi" AnchorPane.leftAnchor="56.0" AnchorPane.topAnchor="13.0" wrapText="true">
          <font>
-            <Font name="System Bold" size="16.0" />
+            <Font name="System Bold" size="22.0" />
          </font>
       </Label>
       <Button layoutX="422.0" layoutY="12.0" mnemonicParsing="false" onAction="#btn_back_SubjectManagement" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="12.0">
@@ -35,12 +36,12 @@
             </ImageView>
          </graphic>
       </Button>
-      <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="424.0" layoutY="16.0" pickOnBounds="true" AnchorPane.leftAnchor="215.0" AnchorPane.topAnchor="16.0">
+      <ImageView fitHeight="20.0" fitWidth="20.0" layoutX="424.0" layoutY="16.0" pickOnBounds="true" AnchorPane.leftAnchor="420.0" AnchorPane.topAnchor="16.0">
          <image>
             <Image url="@../imgs/icons8-arrow-24.png" />
          </image>
       </ImageView>
-      <Label layoutX="444.0" layoutY="13.0" prefHeight="26.0" text="Chi tiết môn" textFill="#667085" AnchorPane.leftAnchor="235.0" AnchorPane.topAnchor="13.0" wrapText="true">
+      <Label layoutX="444.0" layoutY="13.0" prefHeight="26.0" text="Chi tiết môn" textFill="#667085" AnchorPane.leftAnchor="450.0" AnchorPane.topAnchor="13.0" wrapText="true">
          <font>
             <Font size="16.0" />
          </font>
@@ -69,7 +70,7 @@
          <children>
             <Label layoutX="44.0" layoutY="23.0" text="Ngân hàng câu hỏi" textFill="#101828" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" wrapText="true">
                <font>
-                  <Font name="System Bold" size="16.0" />
+                  <Font name="System Bold" size="17.0" />
                </font>
             </Label>
             <TableView fx:id="table_Question_SubjectManagement" fixedCellSize="0.0" layoutX="91.0" layoutY="91.0" prefHeight="347.0" prefWidth="476.0" AnchorPane.bottomAnchor="64.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="264.0" AnchorPane.topAnchor="77.0">
@@ -138,7 +139,7 @@
                   </ImageView>
                   <Label fx:id="lb_SubjectName_SubjectManagement" alignment="CENTER" layoutX="71.0" layoutY="70.0" text="Tên nhóm / môn" textFill="#101828" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Label fx:id="lb_SubjectID_SubjectManagement" alignment="CENTER" layoutX="70.0" layoutY="86.0" prefHeight="26.0" style="-fx-background-radius: 10; -fx-background-color: #eaecf0;" text="ID: #GR01" AnchorPane.leftAnchor="71.0" AnchorPane.topAnchor="90.0" wrapText="true">
@@ -209,7 +210,7 @@
                   <Separator layoutX="113.0" layoutY="98.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="14.0" prefHeight="44.0" text="Đổi tên môn" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="405.0" layoutY="6.0" mnemonicParsing="false" onAction="#btn_cancel_SubjectManagement" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="7.0">
@@ -271,7 +272,7 @@
                   <Separator layoutX="78.0" layoutY="87.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="20.0" layoutY="14.0" text="Thêm câu hỏi" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="9.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="436.0" layoutY="8.0" mnemonicParsing="false" onAction="#btn_cancel_SubjectManagement" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="8.0">
@@ -337,12 +338,12 @@
       </StackPane>
       <StackPane fx:id="detailQuestion_SubjectManagement" visible="false" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="240.0" AnchorPane.topAnchor="20.0">
          <children>
-            <AnchorPane maxHeight="500.0" maxWidth="480.0" prefHeight="500.0" prefWidth="480.0" styleClass="popup">
+            <AnchorPane maxHeight="580.0" maxWidth="480.0" prefHeight="580.0" prefWidth="480.0" styleClass="popup">
                <children>
                   <Separator layoutX="78.0" layoutY="87.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="20.0" layoutY="14.0" text="Chi tiết câu hỏi" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="9.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="436.0" layoutY="8.0" mnemonicParsing="false" onAction="#btn_cancel_SubjectManagement" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="8.0">
@@ -355,7 +356,7 @@
                      </graphic>
                   </Button>
                   <Separator layoutX="95.0" layoutY="352.0" prefWidth="200.0" AnchorPane.bottomAnchor="72.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
-                  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="146.0" layoutY="88.0" prefHeight="200.0" prefWidth="200.0" vbarPolicy="NEVER" AnchorPane.bottomAnchor="72.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0">
+                  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="146.0" layoutY="88.0" prefHeight="200.0" prefWidth="200.0" vbarPolicy="AS_NEEDED" AnchorPane.bottomAnchor="72.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0">
                      <content>
                         <AnchorPane prefHeight="382.0" prefWidth="200.0">
                            <children>
@@ -410,7 +411,7 @@
          <children>
             <Label layoutX="44.0" layoutY="23.0" text="Kết quả tìm kiếm" textFill="#101828" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0" wrapText="true">
                <font>
-                  <Font name="System Bold" size="16.0" />
+                  <Font name="System Bold" size="17.0" />
                </font>
             </Label>
             <Label fx:id="lb_totalQuestion_SubjectManagement" layoutX="46.0" layoutY="49.0" text="Tổng: 0 câu" textFill="#475467" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="46.0" wrapText="true" />

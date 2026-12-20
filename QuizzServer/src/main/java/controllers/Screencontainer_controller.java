@@ -45,10 +45,20 @@ public class Screencontainer_controller implements javafx.fxml.Initializable {
         return mainbody;
     }
 
-    void setBackGround_Button(Button button_isHover, Button... button_notHover) {
-        button_isHover.setStyle(hover_btn);
-        button_notHover[0].setStyle(unhover_btn);
-        button_notHover[1].setStyle(unhover_btn);
+    @FXML private Button statistics_screen_id;
+    private statistics.StatisticsPane statisticsPane;
+    private void disposeStatistics(){if(statisticsPane!=null){statisticsPane.close();statisticsPane=null;}}
+    void setBackGround_Button(Button selected,Button... unused) {
+        for(Button button:new Button[]{student_screen_id,subject_screen_id,exam_screen_id,statistics_screen_id}){
+            button.setStyle("");button.getStyleClass().remove("nav-selected");
+        }
+        selected.getStyleClass().add("nav-selected");
+    }
+    @FXML void btn_statistics_screen(ActionEvent event){
+        ++navigationVersion;disposeStatistics();setBackGround_Button(statistics_screen_id);
+        statisticsPane=new statistics.StatisticsPane(Workspace_controller.unlockedAdmin,Workspace_controller.current_WorkSpaceID);
+        AnchorPane.setTopAnchor(statisticsPane,0.0);AnchorPane.setBottomAnchor(statisticsPane,0.0);AnchorPane.setLeftAnchor(statisticsPane,0.0);AnchorPane.setRightAnchor(statisticsPane,0.0);
+        mainbody.getChildren().setAll(statisticsPane);
     }
 
     @FXML
@@ -74,6 +84,7 @@ public class Screencontainer_controller implements javafx.fxml.Initializable {
 
     @FXML
     void btn_lockworkspace_screen(ActionEvent event) {
+        disposeStatistics();++navigationVersion;
         exam.WorkspaceAuthority.lock(Workspace_controller.unlockedAdmin);
         Workspace_controller.unlockedAdmin=null;
         try {
@@ -94,6 +105,7 @@ public class Screencontainer_controller implements javafx.fxml.Initializable {
 
     public void load_Scene_AnchorPane(String url_ui) {
 
+        disposeStatistics();
         long version=++navigationVersion;
         utils.UiJobs.run(mainbody,utils.AdminData::refresh,ignored->{
             if(version!=navigationVersion)return;

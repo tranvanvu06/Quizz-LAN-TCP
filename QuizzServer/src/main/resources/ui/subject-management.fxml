@@ -9,29 +9,32 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="540.0" minWidth="760.0" prefHeight="540.0" prefWidth="760.0" styleClass="background" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.Subject_controller">
    <children>
+      <AnchorPane style="-fx-background-color: white;" prefHeight="55" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"/>
+      <VBox fx:id="catalogHeader" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="62"/>
       <Separator layoutX="10.0" layoutY="67.0" prefHeight="1.0" prefWidth="960.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="52.0" />
-      <Label layoutX="260.0" layoutY="17.0" prefHeight="26.0" text="Môn và ngân hàng câu hỏi" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="13.0" wrapText="true">
+      <Label styleClass="page-title" layoutX="260.0" layoutY="17.0" prefHeight="32.0" text="Môn và ngân hàng câu hỏi" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="13.0" wrapText="true">
          <font>
-            <Font name="System Bold" size="16.0" />
+            <Font name="System Bold" size="22.0" />
          </font>
       </Label>
-      <Button alignment="CENTER" layoutX="1183.0" layoutY="8.0" mnemonicParsing="false" onAction="#btn_newSubject_Hidden" prefHeight="32.0" prefWidth="115.0" styleClass="button-xanhdam" text="Tạo môn mới" textFill="WHITE" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="10.0">
+      <Button alignment="CENTER" layoutX="1183.0" layoutY="8.0" mnemonicParsing="false" onAction="#btn_newSubject_Hidden" prefHeight="32.0" prefWidth="155.0" styleClass="button-xanhdam" text="Tạo môn mới" textFill="WHITE" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="10.0">
          <font>
             <Font name="System Bold" size="13.0" />
          </font>
       </Button>
-      <Label alignment="TOP_LEFT" layoutX="220.0" layoutY="70.0" text="Môn học trong workspace" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="70.0" wrapText="true">
+      <Label alignment="TOP_LEFT" layoutX="220.0" layoutY="70.0" visible="false" text="Môn học trong workspace" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="70.0" wrapText="true">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="12" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="100"><content>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" AnchorPane.bottomAnchor="12" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="145"><content>
 <FlowPane fx:id="flowpane_mainbody" hgap="12" vgap="12" prefWrapLength="1000" stylesheets="@../css/style.css"><padding><Insets left="20" right="20" bottom="20"/></padding></FlowPane>
 </content></ScrollPane>
       <StackPane fx:id="archive_NewSubject" layoutX="181.0" layoutY="53.0" visible="false" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="240.0" AnchorPane.topAnchor="112.0">
@@ -41,7 +44,7 @@
                   <Separator layoutX="113.0" layoutY="98.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="14.0" prefHeight="44.0" text="Lưu trữ môn" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="405.0" layoutY="6.0" mnemonicParsing="false" onAction="#btn_cancel_Subject" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="7.0">
@@ -103,7 +106,7 @@
                   <Separator layoutX="113.0" layoutY="98.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="14.0" prefHeight="44.0" text="Tạo môn học" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="405.0" layoutY="6.0" mnemonicParsing="false" onAction="#btn_cancel_Subject" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="7.0">

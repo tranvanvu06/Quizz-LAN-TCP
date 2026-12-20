@@ -15,7 +15,8 @@ public class Main extends Application {
 	public void start(Stage primaryStage) throws Exception {
 		try {
 
-			primaryStage.setTitle("Quizz Server v2");
+			utils.AdminTheme.install();
+				primaryStage.setTitle("Quizz Server v2");
 			primaryStage.show();
 
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/workspace-management.fxml"));
@@ -24,8 +25,8 @@ public class Main extends Application {
 
 			Scene scene = new Scene(root, Constant.ScreenSize.WIDTH, Constant.ScreenSize.HEIGHT);
 
-			primaryStage.setMinWidth(1300);
-			primaryStage.setMinHeight(900);
+			primaryStage.setMinWidth(1100);
+			primaryStage.setMinHeight(650);
 			primaryStage.setScene(scene);
 			primaryStage.setMaximized(true);
 

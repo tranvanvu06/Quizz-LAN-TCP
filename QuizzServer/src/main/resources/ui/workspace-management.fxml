@@ -103,7 +103,7 @@
                   <Separator layoutX="113.0" layoutY="98.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="14.0" prefHeight="44.0" text="Đổi tên workspace" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="405.0" layoutY="6.0" mnemonicParsing="false" onAction="#btn_cancel_NewWorkSpace" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" styleClass="button_exit" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="7.0">
@@ -164,7 +164,7 @@
                   <Separator layoutX="113.0" layoutY="98.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="14.0" prefHeight="44.0" text="Lưu trữ workspace" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="405.0" layoutY="6.0" mnemonicParsing="false" onAction="#btn_cancel_NewWorkSpace" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" styleClass="button_exit" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="7.0">
@@ -225,7 +225,7 @@
                   <Separator layoutX="113.0" layoutY="98.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="44.0" />
                   <Label layoutX="14.0" prefHeight="44.0" text="Tạo workspace mới" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="0.0" wrapText="true">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                   </Label>
                   <Button layoutX="405.0" layoutY="6.0" mnemonicParsing="false" onAction="#btn_cancel_NewWorkSpace" prefHeight="28.0" prefWidth="28.0" style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: #D0D5DD; -fx-cursor: hand;" styleClass="button_exit" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="7.0">

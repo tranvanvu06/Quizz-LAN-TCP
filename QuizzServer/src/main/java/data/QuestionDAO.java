@@ -98,6 +98,11 @@ public class QuestionDAO implements interfaceDAO<Question> {
                         }
                     }
                 }
+                QuestionAnswers.bind(question);
+                try (PreparedStatement ps=con.prepareStatement("UPDATE Questions SET Answers=? WHERE QuestionID=?")) {
+                    ps.setString(1,gson.toJson(question.getAnswers()));ps.setInt(2,question.getQuestionId());
+                    if(ps.executeUpdate()!=1)throw new SQLException("Cannot bind generated question identity");
+                }
                 con.commit();
             } catch (Exception e) {
                 try{con.rollback();}catch(SQLException ignored){}
@@ -156,6 +161,7 @@ public class QuestionDAO implements interfaceDAO<Question> {
         con = SQLUtils.getConnection();
         if (con != null) {
             try {
+                QuestionAnswers.bind(t);
                 String query = "UPDATE Questions SET Chapter = ?, Difficulty = ?, Content = ?, Answers = ? WHERE QuestionID = ?";
                 try (PreparedStatement ps = con.prepareStatement(query)) {
                     ps.setString(1, t.getChapter());

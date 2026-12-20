@@ -727,7 +727,7 @@ public class Student_controller implements Initializable {
 
         Group_card group_card_current = new Group_card(group_current);
 
-        add_Group_FlowPane(group_card_current);
+        LoadListGroup();
 
         btn_cancel_Group(event);
             });
@@ -759,9 +759,7 @@ public class Student_controller implements Initializable {
         }
         Notification.Infomation("Thành công", "Đã lưu trữ nhóm; sinh viên và lịch sử vẫn được giữ.");
 
-        this.flowpane_mainbody.getChildren().remove(indexSelected_AnchorPane_in_FlowPane);
-
-        group_list.remove(group_Current_StudentManagement);
+        LoadListGroup();
 
         btn_cancel_Group(event);
             });
@@ -927,13 +925,22 @@ public class Student_controller implements Initializable {
         lb_Quantity_StudentManagement.setText(student_list.size() + " sinh viên");
     }
 
+    private components.CatalogToolbar catalogToolbar;
+    @FXML private javafx.scene.layout.VBox catalogHeader;
+    private void installCatalogToolbar(){
+        if(catalogHeader==null)return;
+        catalogToolbar=new components.CatalogToolbar(flowpane_mainbody,components.CatalogToolbar::labels,n->{if(n.getUserData() instanceof Group_card card)return utils.AdminData.select(model.Student.class,v->v.getGroupId()==card.getGroup().getGroupId()).size();return 0;},"sinh viên");
+        catalogHeader.getChildren().setAll(catalogToolbar);
+    }
+
     // Load List Group
     public void LoadListGroup() {
         utils.EmptyState.show(flowpane_mainbody,"Đang tải nhóm sinh viên của workspace...",()->utils.UiJobs.run(flowpane_mainbody,utils.AdminData::refresh,ignored->LoadListGroup()));
         try {
             group_list=groupManager.getAllGroupInWorkSpace(Workspace_controller.current_WorkSpaceID);
             flowpane_mainbody.getChildren().clear();
-            for(Group item:group_list) add_Group_FlowPane(new Group_card(item));
+            for(Group item:group_list) {var card=new Group_card(item);card.getGroup_Instance().setUserData(card);add_Group_FlowPane(card);}
+            javafx.application.Platform.runLater(this::installCatalogToolbar);
             if(group_list.isEmpty()) utils.EmptyState.show(flowpane_mainbody,"Workspace này chưa có nhóm sinh viên. Dùng nút Tạo mới ở góc phải.",()->utils.UiJobs.run(flowpane_mainbody,utils.AdminData::refresh,ignored->LoadListGroup()));
         } catch(RuntimeException failure) {
             utils.EmptyState.show(flowpane_mainbody,"Không tải được nhóm sinh viên. Kiểm tra database; đây không phải kết luận không có dữ liệu.",()->utils.UiJobs.run(flowpane_mainbody,utils.AdminData::refresh,ignored->LoadListGroup()));

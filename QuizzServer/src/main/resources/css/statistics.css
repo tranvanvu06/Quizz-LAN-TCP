@@ -1,0 +1,25 @@
+/* Scoped to StatisticsPane / its own dialogs. No management/sidebar selectors. */
+.statistics-page { -fx-background-color: #f3f6fb; }
+.statistics-page .stats-title { -fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #172033; }
+.statistics-page .stats-muted, .statistics-dialog .stats-muted { -fx-text-fill: #526277; -fx-font-size: 12; }
+.statistics-page .stats-body, .statistics-dialog .stats-body { -fx-text-fill: #172033; -fx-font-size: 13; }
+.statistics-page .stats-card, .statistics-page .stats-chart-card { -fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #dce4ef; -fx-padding: 14; }
+.statistics-page .stats-kpi-value { -fx-font-size: 29; -fx-text-fill: #2563eb; -fx-font-weight: bold; }
+.statistics-page .stats-kpi-name { -fx-text-fill: #334155; -fx-font-weight: bold; }
+.statistics-page .stats-chart-title, .statistics-dialog .stats-chart-title { -fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #172033; }
+.statistics-page .stats-chart-card .chart { -fx-padding: 4; -fx-background-color: transparent; }
+.statistics-page .stats-chip { -fx-background-color: #e8effc; -fx-text-fill: #1d4ed8; -fx-padding: 4 8; -fx-font-size: 12; }
+.statistics-page .stats-filter-panel { -fx-background-color: white; -fx-border-color: #dce4ef; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 12; }
+.statistics-page .stats-draft { -fx-text-fill: #925300; -fx-font-size: 12; }
+.statistics-page .stats-notice, .statistics-dialog .stats-notice { -fx-text-fill: #925300; -fx-background-color: #fff7e6; -fx-padding: 7 10; -fx-background-radius: 6; }
+.statistics-page .tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; }
+.statistics-page .tab-pane .tab { -fx-background-color: transparent; -fx-padding: 9 14; -fx-border-color: transparent; }
+.statistics-page .tab-pane .tab:selected { -fx-background-color: white; -fx-background-radius: 7 7 0 0; -fx-border-color: transparent transparent #2563eb transparent; -fx-border-width: 0 0 2 0; }
+.statistics-page .stats-empty-title { -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #334155; }
+.statistics-page .stats-link, .statistics-dialog .stats-link { -fx-background-color: transparent; -fx-text-fill: #1d4ed8; -fx-padding: 5; }
+.statistics-page .stats-column-title, .statistics-dialog .stats-column-title { -fx-font-size: 12; -fx-text-fill: #334155; -fx-font-weight: bold; }
+.statistics-page .table-view .column-header, .statistics-dialog .table-view .column-header { -fx-size: 48; }
+.statistics-page .table-view .table-cell, .statistics-dialog .table-view .table-cell { -fx-padding: 7; -fx-alignment: CENTER_LEFT; }
+.statistics-page .pagination, .statistics-dialog .pagination { -fx-max-height: 42; }
+.statistics-page .titled-pane > .title { -fx-background-color: #edf2fa; -fx-padding: 8; }
+.statistics-page .titled-pane > .content { -fx-background-color: white; -fx-padding: 10; }

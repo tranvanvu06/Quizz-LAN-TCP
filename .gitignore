@@ -58,3 +58,5 @@ replay_pid*
 /docs/production-v2.md
 /docs/copy-rehearsal.md
 /docs/catalog-cleanup-20261123.md
+
+**/dist/

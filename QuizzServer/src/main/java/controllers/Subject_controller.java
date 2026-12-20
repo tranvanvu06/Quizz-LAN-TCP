@@ -213,7 +213,7 @@ public class Subject_controller implements Initializable {
 
         Subject_card subject_card_current = new Subject_card(subject_current);
 
-        add_Group_FlowPane(subject_card_current);
+        LoadListGroup();
 
         btn_cancel_Subject(event);
             });
@@ -259,9 +259,7 @@ public class Subject_controller implements Initializable {
 
         Notification.Infomation("Thành công", "Đã lưu trữ môn học; dữ liệu và lịch sử vẫn được giữ.");
 
-        this.flowpane_mainbody.getChildren().remove(indexSelected_AnchorPane_in_FlowPane);
-
-        subject_list.remove(subject_Current_SubjectManagement);
+        LoadListGroup();
 
         btn_cancel_Subject(event);
             });
@@ -378,6 +376,9 @@ public class Subject_controller implements Initializable {
 
         txtArea_ContentQuestion_detailQuestion_SubjectManagement.setText(questionSelected.getContent());
 
+        checkbox_MultipleAnswers_detailQuestion_SubjectManagement.setSelected(
+                questionSelected.getAnswers().stream().filter(Answer::isCorrect).count() > 1);
+
         this.detailQuestion_SubjectManagement.setVisible(true);
 
         VBox_detailQuestion_SubjectManagement.getChildren().clear();
@@ -400,6 +401,7 @@ public class Subject_controller implements Initializable {
         Answer_card answer_card = new Answer_card(new Answer());
 
         setEventButtonDelete(answer_card);
+        setEventCheckbox(answer_card, VBox_detailQuestion_SubjectManagement);
 
         VBox_detailQuestion_SubjectManagement.getChildren().add(answer_card.getHBox());
     }
@@ -412,6 +414,11 @@ public class Subject_controller implements Initializable {
             if (node instanceof HBox) {
                 HBox hBox = (HBox) node;
                 Answer answer = new Answer();
+
+                if(hBox.getUserData() instanceof Answer saved) {
+                    answer.setAnswerId(saved.getAnswerId());
+                    answer.setQuestionId(saved.getQuestionId());
+                }
 
                 String content = ((TextField) hBox.getChildren().get(1)).getText();
                 boolean isCorrect = ((CheckBox) hBox.getChildren().get(0)).isSelected();
@@ -508,11 +515,15 @@ public class Subject_controller implements Initializable {
         }
 
         txtArea_ContentQuestion_detailQuestion_SubjectManagement.setText(questionSelected.getContent());
+        checkbox_MultipleAnswers_detailQuestion_SubjectManagement.setSelected(
+                questionSelected.getAnswers().stream().filter(Answer::isCorrect).count() > 1);
 
         VBox_detailQuestion_SubjectManagement.getChildren().clear();
 
         for (Answer answer : questionSelected.getAnswers()) {
             Answer_card answer_card = new Answer_card(answer);
+            setEventButtonDelete(answer_card);
+            setEventCheckbox(answer_card, VBox_detailQuestion_SubjectManagement);
             VBox_detailQuestion_SubjectManagement.getChildren().add(answer_card.getHBox());
         }
     }
@@ -612,7 +623,7 @@ public class Subject_controller implements Initializable {
             return;
         }
         totalQuestion++;
-        lb_QuantityQuestion_SubjectManagement.setText(totalQuestion + " câu");
+        lb_QuantityQuestion_SubjectManagement.setText(table_Question_SubjectManagement.getItems().size() + " câu");
 
         table_Question_SubjectManagement.getItems().add(newQuestion);
 
@@ -791,13 +802,22 @@ public class Subject_controller implements Initializable {
 
     }
 
+    private components.CatalogToolbar catalogToolbar;
+    @FXML private javafx.scene.layout.VBox catalogHeader;
+    private void installCatalogToolbar(){
+        if(catalogHeader==null)return;
+        catalogToolbar=new components.CatalogToolbar(flowpane_mainbody,components.CatalogToolbar::labels,n->{if(n.getUserData() instanceof Subject_card card)return utils.AdminData.select(model.Question.class,v->v.getSubjectId()==card.getSubject().getSubjectId()).size();return 0;},"câu hỏi");
+        catalogHeader.getChildren().setAll(catalogToolbar);
+    }
+
     // Load List Group
     void LoadListGroup() {
         utils.EmptyState.show(flowpane_mainbody,"Đang tải môn học của workspace...",()->utils.UiJobs.run(flowpane_mainbody,utils.AdminData::refresh,ignored->LoadListGroup()));
         try {
             subject_list=subjectManager.getAllSubject(Workspace_controller.current_WorkSpaceID);
             flowpane_mainbody.getChildren().clear();
-            for(Subject item:subject_list) add_Group_FlowPane(new Subject_card(item));
+            for(Subject item:subject_list) {var card=new Subject_card(item);card.getGroup_Instance().setUserData(card);add_Group_FlowPane(card);}
+            javafx.application.Platform.runLater(this::installCatalogToolbar);
             if(subject_list.isEmpty()) utils.EmptyState.show(flowpane_mainbody,"Workspace này chưa có môn học. Dùng nút Tạo mới ở góc phải.",()->utils.UiJobs.run(flowpane_mainbody,utils.AdminData::refresh,ignored->LoadListGroup()));
         } catch(RuntimeException failure) {
             utils.EmptyState.show(flowpane_mainbody,"Không tải được môn học. Kiểm tra database; đây không phải kết luận không có dữ liệu.",()->utils.UiJobs.run(flowpane_mainbody,utils.AdminData::refresh,ignored->LoadListGroup()));
@@ -885,7 +905,7 @@ public class Subject_controller implements Initializable {
         lb_DateCreate_SubjectManagemennt.setText(subject_Current_SubjectManagement.getCreateDate()
                 .format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
 
-        lb_QuantityQuestion_SubjectManagement.setText(totalQuestion + " câu");
+        lb_QuantityQuestion_SubjectManagement.setText(table_Question_SubjectManagement.getItems().size() + " câu");
 
     }
 

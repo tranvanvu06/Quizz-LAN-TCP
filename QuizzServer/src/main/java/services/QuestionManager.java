@@ -62,9 +62,17 @@ public class QuestionManager {
     public boolean importQuestions(Subject subject, String excelFilePath) throws SQLException {
         try {
             List<Question> questions = new QuestionExcelReader().readExcel(excelFilePath);
+            if (!tools.QuestionPrefix.distinctImportContents(
+                    getAllQuestionsBySubject(subject.getSubjectId()).stream().map(Question::getContent).toList(),
+                    questions.stream().filter(java.util.Objects::nonNull).map(Question::getContent).toList())) {
+                // Refuse the whole file before writing, including old DEMO labels of
+                // questions whose prefixes have already been normalized.
+                return false;
+            }
             for (Question question : questions) {
                 if (question != null) {
                     question.setSubjectId(subject.getSubjectId());
+                    question.setContent(tools.QuestionPrefix.normalize(question.getContent()));
                     createQuestion(question);
                 }
             }

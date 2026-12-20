@@ -17,11 +17,12 @@ public class Exam_card {
         name.setStyle("-fx-font-size:15px;-fx-font-weight:bold;"); name.setTooltip(new Tooltip(name.getText()));
         Label id=new Label("Mã đề: " + exam.getExamId());
         Label info=new Label(subject.getSubjectName() + " · " + exam.getQuestionsIds().size() + " câu"); info.setWrapText(true); info.setMinHeight(Region.USE_PREF_SIZE);
-        details_btn.getStyleClass().add("button-xanhnhat"); archive_btn.getStyleClass().add("button-donhat");
-        HBox actions=new HBox(10,archive_btn,details_btn);
-        VBox box=new VBox(10,name,id,info,actions); box.setPadding(new Insets(14));
+        details_btn.getStyleClass().add("button-xanhdam"); archive_btn.getStyleClass().add("button-donhat");
+        Label quantity=new Label("Cấu hình đề hiện tại · Không phải trạng thái TCP");quantity.setWrapText(true);Label badge=new Label(exam.isArchive()?"Đã lưu trữ":"Đang hoạt động");badge.getStyleClass().add("badge");
+        HBox actions=new HBox(10,details_btn,archive_btn);
+        VBox box=new VBox(10,badge,name,id,info,quantity,actions); box.setPadding(new Insets(14));
         content.getChildren().add(box); AnchorPane.setLeftAnchor(box,0.0); AnchorPane.setRightAnchor(box,0.0); AnchorPane.setTopAnchor(box,0.0);
-        content.setPrefSize(340,185); content.setMinWidth(300); content.getStyleClass().add("small-pane");
+        content.setPrefSize(300,205); content.setMinWidth(270); content.getStyleClass().add("small-pane");
     }
     public void setUp() { }
     public AnchorPane getExam_Instance() { return content; }

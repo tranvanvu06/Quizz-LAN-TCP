@@ -1447,6 +1447,19 @@ public class Exam_controller implements Initializable {
             });
     }
 
+    /** Read-only navigation from statistics; retain the existing submission detail renderer. */
+    public void showStatisticsSubmission(int submissionId,int workspace){
+        exam.WorkspaceAuthority.require(Workspace_controller.unlockedAdmin,workspace);
+        Submission submission=utils.AdminData.find(Submission.class,v->v.getSubmissionId()==submissionId);
+        if(submission==null)throw new Protocol.Fault("NOT_FOUND");
+        HostExam host=utils.AdminData.find(HostExam.class,v->v.getHostExamId()==submission.getHostExamId());
+        if(host==null||!utils.AdminData.examInWorkspace(host.getExamId(),workspace))throw new Protocol.Fault("FORBIDDEN");
+        exam_Current_SubjectManagement=utils.AdminData.find(Exam.class,v->v.getExamId()==host.getExamId());
+        tableView_AllSubmiss_All.getItems().setAll(submission);
+        tableView_AllSubmiss_All.getSelectionModel().select(submission);
+        btn_SubmissDetail_All(new ActionEvent());
+    }
+
     @FXML
     void btn_SubmissDetail_All(ActionEvent event) {
         // Doing

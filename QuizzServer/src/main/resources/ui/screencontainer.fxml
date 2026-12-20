@@ -1,93 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="540.0" minWidth="960.0" prefHeight="540.0" prefWidth="960.0" styleClass="background" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.Screencontainer_controller">
-   <children>
-      <Separator layoutX="10.0" layoutY="67.0" prefHeight="1.0" prefWidth="200.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="52.0" />
-      <Separator layoutX="213.0" maxWidth="1.0" orientation="VERTICAL" prefHeight="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="240.0" AnchorPane.topAnchor="0.0" />
-      <Separator layoutX="-23.0" layoutY="178.0" prefWidth="200.0" AnchorPane.bottomAnchor="127.0" AnchorPane.leftAnchor="0.0" />
-      <ComboBox layoutX="17.0" layoutY="86.0" prefHeight="38.0" prefWidth="216.0" promptText="Workspace đã chọn" styleClass="round-layout" visible="false" AnchorPane.bottomAnchor="54.0" AnchorPane.leftAnchor="12.0">
-         <padding>
-            <Insets left="10.0" right="10.0" />
-         </padding>
-      </ComboBox>
-      <Label layoutX="31.0" layoutY="10.0" prefHeight="19.0" text="Workspace" visible="false" AnchorPane.bottomAnchor="96.0" AnchorPane.leftAnchor="78.5" wrapText="true" />
-      <ImageView fitHeight="16.0" fitWidth="16.0" layoutX="10.0" layoutY="11.0" pickOnBounds="true" visible="false" AnchorPane.bottomAnchor="98.0" AnchorPane.leftAnchor="58.5">
-         <image>
-            <Image url="@../imgs/icons8-bag-32.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="student_screen_id" layoutX="10.0" layoutY="151.0" mnemonicParsing="false" onAction="#btn_student_screen" prefHeight="38.0" prefWidth="216.0" styleClass="button-in-main" text="Nhóm và sinh viên" AnchorPane.leftAnchor="12.0" AnchorPane.topAnchor="64.0">
-         <font>
-            <Font size="14.0" />
-         </font>
-         <graphic>
-            <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../imgs/Screenshot_2024-10-30_172053-removebg-preview.png" />
-               </image>
-            </ImageView>
-         </graphic>
-         <padding>
-            <Insets left="16.0" />
-         </padding>
-      </Button>
-      <Button fx:id="subject_screen_id" layoutX="10.0" layoutY="196.0" mnemonicParsing="false" onAction="#btn_subject_screen" prefHeight="38.0" prefWidth="216.0" styleClass="button-in-main" text="Môn học" AnchorPane.leftAnchor="12.0" AnchorPane.topAnchor="106.0">
-         <font>
-            <Font size="14.0" />
-         </font>
-         <graphic>
-            <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../imgs/Screenshot_2024-10-30_172306-removebg-preview.png" />
-               </image>
-            </ImageView>
-         </graphic>
-         <padding>
-            <Insets left="16.0" />
-         </padding>
-      </Button>
-      <Button fx:id="exam_screen_id" layoutX="10.0" layoutY="323.0" mnemonicParsing="false" onAction="#btn_exam_screen" prefHeight="38.0" prefWidth="216.0" styleClass="button-in-main" text="Đề thi" AnchorPane.leftAnchor="12.0" AnchorPane.topAnchor="148.0">
-         <font>
-            <Font size="14.0" />
-         </font>
-         <graphic>
-            <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../imgs/Screenshot_2024-10-30_172455-removebg-preview.png" />
-               </image>
-            </ImageView>
-         </graphic>
-         <padding>
-            <Insets left="16.0" />
-         </padding>
-      </Button>
-      <Label layoutX="68.0" layoutY="10.0" minHeight="32.0" minWidth="57.0" prefHeight="32.0" text="Quizz" textFill="#1d2939" AnchorPane.leftAnchor="86.5" AnchorPane.topAnchor="10.0" wrapText="true">
-         <font>
-            <Font name="System Bold" size="20.0" />
-         </font>
-      </Label>
-      <ImageView fitHeight="24.0" fitWidth="24.0" layoutX="43.0" layoutY="14.0" pickOnBounds="true" AnchorPane.leftAnchor="57.5" AnchorPane.topAnchor="14.0">
-         <image>
-            <Image url="@../imgs/Screenshot_2024-10-30_172645-removebg-preview.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="lockworkspace_screen_id" alignment="CENTER" layoutX="12.0" layoutY="486.0" mnemonicParsing="false" onAction="#btn_lockworkspace_screen" prefHeight="38.0" prefWidth="216.0" styleClass="button-do" text="Khóa workspace" textFill="WHITE" AnchorPane.bottomAnchor="12.0" AnchorPane.leftAnchor="12.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
-      <Label fx:id="lb_DatabaseStatus" text="Đang đọc database..." maxWidth="216" wrapText="true" AnchorPane.leftAnchor="12" AnchorPane.bottomAnchor="110" />
-      <Label fx:id="lb_CurrentWorkspace" maxWidth="216" wrapText="true" AnchorPane.leftAnchor="12" AnchorPane.bottomAnchor="66" />
-      <AnchorPane fx:id="mainbody" layoutX="470.0" layoutY="137.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="240.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-   </children>
+<?import javafx.scene.shape.SVGPath?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.Screencontainer_controller" stylesheets="@../css/style.css" styleClass="background" minWidth="1100" minHeight="650">
+ <VBox styleClass="sidebar" prefWidth="228" spacing="10" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"><padding><Insets top="28" left="16" right="16" bottom="16"/></padding>
+  <Label text="Q / Quizz" styleClass="sidebar-brand"/><Label text="KHÔNG GIAN QUẢN TRỊ" styleClass="sidebar-caption"/>
+  <Region prefHeight="20"/>
+  <Button fx:id="student_screen_id" text="Nhóm và sinh viên" onAction="#btn_student_screen" styleClass="nav-button" maxWidth="Infinity"><graphic><SVGPath content="M 3 3 L 9 3 L 9 9 L 3 9 Z M 13 3 L 19 3 L 19 9 L 13 9 Z M 3 13 L 9 13 L 9 19 L 3 19 Z M 13 13 L 19 13 L 19 19 L 13 19 Z" fill="TRANSPARENT" stroke="#cfdaeb" strokeWidth="1.5"/></graphic></Button>
+  <Button fx:id="subject_screen_id" text="Môn học" onAction="#btn_subject_screen" styleClass="nav-button" maxWidth="Infinity"><graphic><SVGPath content="M 3 3 L 10 3 L 11 5 L 12 3 L 19 3 L 19 18 L 12 18 L 11 20 L 10 18 L 3 18 Z M 11 5 L 11 20" fill="TRANSPARENT" stroke="#cfdaeb" strokeWidth="1.5"/></graphic></Button>
+  <Button fx:id="exam_screen_id" text="Đề thi" onAction="#btn_exam_screen" styleClass="nav-button" maxWidth="Infinity"><graphic><SVGPath content="M 4 2 L 14 2 L 19 7 L 19 21 L 4 21 Z M 14 2 L 14 7 L 19 7 M 7 11 L 16 11 M 7 15 L 16 15" fill="TRANSPARENT" stroke="#cfdaeb" strokeWidth="1.5"/></graphic></Button>
+  <Button fx:id="statistics_screen_id" text="Thống kê" onAction="#btn_statistics_screen" styleClass="nav-button" maxWidth="Infinity"><graphic><SVGPath content="M 3 3 L 3 20 L 21 20 M 7 17 L 7 11 M 12 17 L 12 7 M 17 17 L 17 3" fill="TRANSPARENT" stroke="#cfdaeb" strokeWidth="1.5"/></graphic></Button>
+  <Region VBox.vgrow="ALWAYS"/>
+  <Label text="WORKSPACE" styleClass="sidebar-caption"/>
+  <Label fx:id="lb_CurrentWorkspace" wrapText="true" styleClass="sidebar-workspace" maxWidth="196"/>
+  <TitledPane text="Thông tin hệ thống" expanded="false" styleClass="system-info"><content><Label fx:id="lb_DatabaseStatus" text="Đang đọc..." wrapText="true" maxWidth="180"/></content></TitledPane>
+  <Button fx:id="lockworkspace_screen_id" text="Khóa workspace" onAction="#btn_lockworkspace_screen" styleClass="sidebar-lock" maxWidth="Infinity"/>
+ </VBox>
+ <AnchorPane fx:id="mainbody" AnchorPane.leftAnchor="228" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"/>
 </AnchorPane>
